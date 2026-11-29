@@ -1,0 +1,71 @@
+
+import pytest
+
+from task_router import TaskRouter
+
+
+def test_lowest_cpu_peer_selection():
+    router = TaskRouter()
+
+    router.update_from_gossip({
+        "Node_A": {"cpu_percent": 80},
+        "Node_B": {"cpu_percent": 20},
+        "Node_C": {"cpu_percent": 50}
+    })
+
+    assert router.select_peer() == "Node_B"
+
+
+def test_equal_cpu_tie_breaking():
+    router = TaskRouter()
+
+    router.update_from_gossip({
+        "Node_C": {"cpu_percent": 30},
+        "Node_A": {"cpu_percent": 30},
+        "Node_B": {"cpu_percent": 30}
+    })
+
+    assert router.select_peer() == "Node_A"
+
+
+def test_missing_cpu_information():
+    router = TaskRouter()
+
+    router.update_from_gossip({
+        "Node_A": {"ram_percent": 50},
+        "Node_B": {"cpu_percent": 25}
+    })
+
+    assert router.select_peer() == "Node_B"
+
+
+def test_invalid_cpu_information():
+    router = TaskRouter()
+
+    router.update_from_gossip({
+        "Node_A": {"cpu_percent": 150},
+        "Node_B": {"cpu_percent": -10},
+        "Node_C": {"cpu_percent": 40}
+    })
+
+    assert router.select_peer() == "Node_C"
+
+
+def test_no_available_cpu_information():
+    router = TaskRouter()
+
+    router.update_from_gossip({
+        "Node_A": {"ram_percent": 50}
+    })
+
+    with pytest.raises(RuntimeError):
+        router.select_peer()
+
+
+def test_unavailable_peer():
+    router = TaskRouter()
+
+    router.update_peer("Node_A", 10, available=False)
+    router.update_peer("Node_B", 40)
+
+    assert router.select_peer() == "Node_B"
