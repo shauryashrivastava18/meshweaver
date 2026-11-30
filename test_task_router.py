@@ -1,5 +1,6 @@
 
 import pytest
+from types import SimpleNamespace
 
 from task_router import TaskRouter
 
@@ -69,3 +70,30 @@ def test_unavailable_peer():
     router.update_peer("Node_B", 40)
 
     assert router.select_peer() == "Node_B"
+
+
+# Day 15 integration tests
+
+def test_gossip_protocol_integration():
+    router = TaskRouter()
+
+    fake_gossip = SimpleNamespace(
+        peer_resources={
+            "Node_A": {"cpu_percent": 75},
+            "Node_B": {"cpu_percent": 20},
+            "Node_C": {"cpu_percent": 45}
+        }
+    )
+
+    router.update_from_gossip_protocol(fake_gossip)
+
+    assert router.select_peer() == "Node_B"
+
+
+def test_invalid_gossip_protocol():
+    router = TaskRouter()
+
+    fake_gossip = SimpleNamespace()
+
+    with pytest.raises(ValueError):
+        router.update_from_gossip_protocol(fake_gossip)

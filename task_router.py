@@ -9,9 +9,8 @@ class TaskRouter:
         self.peers = {}
 
     def update_from_gossip(self, peer_resources):
-        """
-        Update routing information using Gossip peer data.
-        """
+        """Update routing information using Gossip peer data."""
+
         if not isinstance(peer_resources, dict):
             raise ValueError("Gossip data must be a dictionary")
 
@@ -39,8 +38,21 @@ class TaskRouter:
                 "available": True
             }
 
+    def update_from_gossip_protocol(self, gossip_protocol):
+        """
+        Read peer resource information directly
+        from the GossipProtocol object.
+        """
+
+        if not hasattr(gossip_protocol, "peer_resources"):
+            raise ValueError("Invalid GossipProtocol object")
+
+        self.update_from_gossip(
+            gossip_protocol.peer_resources
+        )
+
     def update_peer(self, peer_id, cpu_usage, available=True):
-        """Manually update a peer's CPU information."""
+        """Manually update an individual peer's information."""
 
         if not isinstance(peer_id, str) or not peer_id:
             raise ValueError("Invalid peer ID")
@@ -60,12 +72,12 @@ class TaskRouter:
 
     def remove_peer(self, peer_id):
         """Remove a peer from the routing list."""
+
         self.peers.pop(peer_id, None)
 
     def select_peer(self):
         """
         Select the available peer with the lowest CPU load.
-
         Equal CPU loads are resolved alphabetically by peer ID.
         """
 
@@ -76,7 +88,9 @@ class TaskRouter:
         }
 
         if not available_peers:
-            raise RuntimeError("No available peers with CPU information")
+            raise RuntimeError(
+                "No available peers with CPU information"
+            )
 
         return min(
             available_peers,
@@ -87,7 +101,7 @@ class TaskRouter:
         )
 
     def get_peer_load(self, peer_id):
-        """Return the CPU utilization of a peer."""
+        """Return the CPU utilization of a particular peer."""
 
         if peer_id not in self.peers:
             raise KeyError(f"Peer {peer_id} not found")
