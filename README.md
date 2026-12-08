@@ -1,5 +1,7 @@
 # MeshWeaver – Decentralized P2P Async Task Broker
 
+## Overview
+
 MeshWeaver is a Python-based distributed computing project designed to enable communication and coordination between multiple peer nodes without depending on a centralized message broker.
 
 It uses asynchronous networking and peer-to-peer communication concepts to support peer discovery, resource information sharing, and CPU-based task routing. The project explores how distributed systems can coordinate resources and distribute workloads efficiently in networked and edge-computing environments.
@@ -36,7 +38,7 @@ The project combines networking, distributed hash tables, Gossip-based informati
 | XOR Distance | Measuring logical distance between nodes |
 | Gossip Protocol | Sharing peer resource information |
 | Pytest | Testing and validation |
-| cloudpickle | Python object serialization in networking components |
+| cloudpickle | Python object serialization |
 
 ## Key Modules
 
@@ -74,4 +76,96 @@ The project combines networking, distributed hash tables, Gossip-based informati
 ## How It Works
 
 1. Multiple peer nodes participate in the distributed network.
-2. Nodes communicate
+2. Nodes communicate using networking protocols.
+3. Peer discovery and lookup use Kademlia DHT concepts.
+4. Nodes exchange resource information through Gossip-based communication.
+5. CPU utilization information is collected for available peers.
+6. The TaskRouter compares the reported CPU usage.
+7. The peer with the lowest CPU usage is selected.
+8. The system can use this selection as a basis for distributing workloads.
+
+**Note:** Full remote task execution, automatic task reassignment, and complete system integration remain ongoing development areas.
+
+## Project Structure
+
+```text
+MeshWeaver/
+│
+├── udp_server.py
+├── udp_client.py
+├── kademlia.py
+├── test_kademlia.py
+├── task_router.py
+├── test_task_router.py
+├── demo_task_router.py
+├── test_task_router_performance.py
+├── test_task_router_availability.py
+│
+├── integration_test/
+│   └── test_gossip_task_router.py
+│
+└── README.md
+```
+
+## Testing and Validation
+
+The project uses Pytest for automated testing.
+
+Testing covers:
+
+- UDP client-server communication.
+- XOR distance calculation and peer lookup.
+- CPU-based peer selection.
+- Equal CPU usage and tie-breaking.
+- Missing and invalid CPU information.
+- Peer availability and removal.
+- Handling multiple peers.
+- Zero CPU usage.
+- Gossip data integration.
+
+**Testing Progress:**
+- 13 CPU task router unit tests passed.
+- 3 CPU task router performance tests passed.
+- 3 peer availability tests passed.
+- Additional tests cover other project modules.
+- The full collected test suite reached 35 passing tests.
+
+## Current Progress
+
+- [x] UDP server and client communication.
+- [x] Basic Kademlia DHT implementation.
+- [x] XOR distance calculation.
+- [x] Basic peer routing table and lookup.
+- [x] CPU-based task routing.
+- [x] Gossip data integration testing.
+- [x] CPU task router unit tests.
+- [x] Performance testing.
+- [x] Peer availability testing.
+- [x] Project documentation.
+
+## Future Enhancements
+
+- Complete integration of all networking and routing modules.
+- Implement remote task execution between peer nodes.
+- Add automatic task reassignment when a peer becomes unavailable.
+- Improve fault tolerance and recovery.
+- Expand resource monitoring beyond CPU utilization.
+- Perform larger-scale distributed network testing.
+
+## Expected Applications
+
+- Distributed computing systems.
+- Edge computing environments.
+- Peer-to-peer resource sharing.
+- Decentralized task processing.
+- Resource-aware workload distribution.
+
+## Project Information
+
+**Project Name:** MeshWeaver
+
+**Project Type:** Distributed Computing / Peer-to-Peer System
+
+**Programming Language:** Python
+
+**Testing Framework:** Pytest
