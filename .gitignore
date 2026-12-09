@@ -1,0 +1,7 @@
+# TLS private keys
+certificates/*.key
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
