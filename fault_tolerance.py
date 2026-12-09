@@ -1,47 +1,37 @@
 
 class FaultTolerance:
-    """Handle failed tasks and retry them on another available peer."""
+    """Handle failed nodes and retry affected tasks."""
 
     def __init__(self, max_retries=2):
         self.max_retries = max_retries
-        self.failed_tasks = {}
+        self.failed_tasks = []
         self.recovery_queue = []
 
     def handle_node_failure(self, peer_id, tasks):
-        """Mark tasks assigned to a failed peer for recovery."""
-        recovered = []
+        affected = []
 
         for task in tasks:
             if task.get("peer_id") == peer_id:
                 task["status"] = "failed"
-                task["failure_reason"] = "Peer unavailable"
-                self.failed_tasks[task["task_id"]] = task
-                self.recovery_queue.append(task["task_id"])
-                recovered.append(task["task_id"])
+                affected.append(task)
+                self.failed_tasks.append(task)
 
-        return recovered
+                if task.get("attempts", 0) < self.max_retries:
+                    self.recovery_queue.append(task)
+
+        return affected
 
     def retry_task(self, task_id, available_peer):
-        """Assign a failed task to another available peer."""
-        task = self.failed_tasks.get(task_id)
+        for task in self.recovery_queue:
+            if task.get("task_id") == task_id:
+                task["attempts"] = task.get("attempts", 0) + 1
+                task["peer_id"] = available_peer
+                task["status"] = "pending"
 
-        if task is None:
-            raise KeyError(f"Task {task_id} not found")
+                self.recovery_queue.remove(task)
+                return task
 
-        retries = task.get("retries", 0)
+        return None
 
-        if retries >= self.max_retries:
-            task["status"] = "permanently_failed"
-            return False
-
-        if not available_peer:
-            return False
-
-        task["peer_id"] = available_peer
-        task["retries"] = retries + 1
-        task["status"] = "pending"
-
-        if task_id in self.recovery_queue:
-            self.recovery_queue.remove(task_id)
-
-        return True
+    def get_recovery_queue(self):
+        return list(self.recovery_queue)
