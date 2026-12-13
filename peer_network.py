@@ -11,9 +11,19 @@ MAX_MESSAGE_SIZE = 10 * 1024 * 1024
 
 
 class PeerNetwork:
-    """Asynchronous TCP communication between MeshWeaver peers."""
+    """Asynchronous TCP communication between MeshWeaver peers.
 
-    def __init__(self, peer_id, host="127.0.0.1", port=0):
+    Supports both normal TCP and optional TLS/SSL communication.
+    """
+
+    def __init__(
+        self,
+        peer_id,
+        host="127.0.0.1",
+        port=0,
+        server_ssl_context=None,
+        client_ssl_context=None
+    ):
         if not isinstance(peer_id, str) or not peer_id:
             raise ValueError("Peer ID cannot be empty")
 
@@ -26,6 +36,10 @@ class PeerNetwork:
         self.peer_id = peer_id
         self.host = host
         self.port = port
+
+        # Optional TLS configuration
+        self.server_ssl_context = server_ssl_context
+        self.client_ssl_context = client_ssl_context
 
         self.server = None
         self.registry = PeerRegistry()
@@ -43,6 +57,8 @@ class PeerNetwork:
         self.handlers[message_type] = callback
 
     async def start(self):
+        """Start the TCP server with optional TLS."""
+
         if self.closed:
             raise RuntimeError("PeerNetwork is closed")
 
@@ -52,7 +68,8 @@ class PeerNetwork:
         self.server = await asyncio.start_server(
             self._accept_connection,
             self.host,
-            self.port
+            self.port,
+            ssl=self.server_ssl_context
         )
 
         self.port = self.server.sockets[0].getsockname()[1]
@@ -61,6 +78,9 @@ class PeerNetwork:
             f"Peer {self.peer_id} listening "
             f"on {self.host}:{self.port}"
         )
+
+        if self.server_ssl_context:
+            print("TLS/SSL server encryption enabled")
 
     async def _send_frame(self, writer, data):
         if not isinstance(data, bytes):
@@ -90,6 +110,8 @@ class PeerNetwork:
         task.add_done_callback(self.read_tasks.discard)
 
     async def connect(self, remote_peer_id, host, port):
+        """Connect to another peer using TCP or TLS."""
+
         if self.closed:
             raise RuntimeError("PeerNetwork is closed")
 
@@ -103,7 +125,12 @@ class PeerNetwork:
                 return True
 
             reader, writer = await asyncio.open_connection(
-                host, port
+                host,
+                port,
+                ssl=self.client_ssl_context,
+                server_hostname=(
+                    host if self.client_ssl_context else None
+                )
             )
 
             self.connections[remote_peer_id] = writer
@@ -193,7 +220,8 @@ class PeerNetwork:
             asyncio.IncompleteReadError,
             ConnectionError,
             OSError,
-            ValueError
+            ValueError,
+            ssl.SSLError if False else ConnectionError
         ):
             pass
 

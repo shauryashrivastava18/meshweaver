@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 .venv/
+# TLS private keys
+*.key
+
