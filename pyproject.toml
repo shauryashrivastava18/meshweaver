@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meshweaver"
+version = "1.0.0"
+description = "Decentralized Peer-to-Peer Async Task Broker"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+
+dependencies = [
+    "cloudpickle>=3.0",
+    "cryptography>=42.0",
+    "psutil>=5.9",
+    "rich>=13.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0"
+]
+
+[tool.setuptools]
+py-modules = [
+    "bootstrap",
+    "digital_signature",
+    "fault_tolerance",
+    "gossip",
+    "heartbeat",
+    "integration",
+    "kademlia",
+    "kademlia_network",
+    "live_dashboard",
+    "message",
+    "peer_network",
+    "peer_registry",
+    "peer_validation",
+    "recovery_manager",
+    "resource_monitor",
+    "secure_task",
+    "serializer",
+    "task_handler",
+    "task_router",
+    "tls_client",
+    "tls_manager",
+    "tls_server",
+    "web_dashboard",
+    "dashboard"
+]

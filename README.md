@@ -1,341 +1,306 @@
-
-# MeshWeaver: Zero-Dependency P2P Async Task Broker
+# MeshWeaver – Decentralized P2P Async Task Broker
 
 ## 1. Project Overview
 
-MeshWeaver is a Peer-to-Peer (P2P) asynchronous task broker designed to allow multiple nodes to communicate and share tasks without depending on a central server.
+MeshWeaver is a decentralized Peer-to-Peer (P2P) asynchronous task broker built using Python.
 
-The project is being developed using Python.
+It enables multiple nodes to discover each other, exchange system resource information, distribute tasks, and execute Python functions remotely without depending on a central task broker.
 
-## 2. Project Objectives
+The system includes resource-aware task routing, heartbeat monitoring, automatic task recovery, TLS/SSL communication, and cryptographic task signatures.
 
-- Establish communication between multiple nodes.
-- Implement asynchronous UDP communication.
-- Exchange PING and PONG messages.
-- Serialize Python functions and transfer them between nodes.
-- Execute tasks remotely and return results.
-- Monitor node availability and resource usage.
+## 2. Key Features
+
+- Asynchronous peer-to-peer communication.
+- PING/PONG messaging and peer connectivity.
+- Python task serialization using Cloudpickle.
+- Remote task execution.
+- Kademlia-based peer discovery.
+- Gossip-based CPU and RAM resource sharing.
+- Resource-aware task routing based on CPU load.
+- Heartbeat monitoring and failure detection.
+- Automatic task rerouting after peer failure.
+- TLS/SSL encrypted communication.
+- Digital signatures for task verification.
+- Rich CLI dashboard for node and task monitoring.
+- Web dashboard for mathematical task demonstrations.
 
 ## 3. Technologies Used
 
-- Python
-- Socket Programming
+- Python 3.10+
 - Asyncio
-- JSON
-- Unit Testing
-- Git and GitHub
+- Socket Programming
+- Cloudpickle
+- Kademlia DHT
+- Cryptography
+- TLS/SSL
+- Psutil
+- Rich
+- Pytest
 
-## 4. Project Structure
+## 4. Project Architecture
+
+MeshWeaver follows a modular architecture.
+
+### Core Modules
+
+| Module | Responsibility |
+|---|---|
+| `integration.py` | Integrates the network, task execution, and recovery components. |
+| `peer_network.py` | Handles asynchronous peer communication. |
+| `peer_registry.py` | Maintains peer information. |
+| `bootstrap.py` | Handles joining an existing network. |
+| `kademlia_network.py` | Implements distributed peer discovery. |
+| `gossip.py` | Shares CPU and RAM information. |
+| `resource_monitor.py` | Monitors system resources. |
+| `task_router.py` | Selects peers based on resource availability. |
+| `task_handler.py` | Handles remote task execution. |
+| `serializer.py` | Serializes and deserializes Python tasks. |
+| `heartbeat.py` | Supports heartbeat monitoring. |
+| `recovery_manager.py` | Manages failed-task recovery and rerouting. |
+| `digital_signature.py` | Provides cryptographic signing and verification. |
+| `tls_manager.py` | Manages TLS/SSL configuration. |
+| `live_dashboard.py` | Provides the Rich CLI monitoring dashboard. |
+| `web_dashboard.py` | Provides the web-based task demonstration interface. |
+
+## 5. Week-wise Implementation
+
+### Week 1 – Basic Communication and Remote Execution
+
+- Asynchronous networking foundations.
+- PING/PONG messaging.
+- Message serialization and deserialization.
+- Python function serialization using Cloudpickle.
+- Remote task execution foundations.
+
+### Week 2 – Peer Discovery and Resource Monitoring
+
+- Kademlia Distributed Hash Table.
+- Peer discovery and network joining.
+- Gossip-based resource sharing.
+- CPU and RAM monitoring.
+- Periodic resource updates configured at five-second intervals.
+- Multi-node network testing.
+
+### Week 3 – Intelligent Task Routing and Fault Tolerance
+
+- CPU-load-based task routing.
+- Selection of available peers with lower CPU utilization.
+- Heartbeat monitoring.
+- Peer failure detection.
+- Automatic task recovery and rerouting.
+
+### Week 4 – Security and Monitoring
+
+- TLS/SSL communication support.
+- Cryptographic signatures for task execution requests.
+- Signature verification before task deserialization.
+- Rich CLI dashboard.
+- Web-based task demonstration interface.
+
+## 6. Security
+
+MeshWeaver includes security mechanisms to protect communication and task execution.
+
+### TLS/SSL
+
+TLS/SSL support provides encrypted communication between connected peers when enabled.
+
+### Digital Signatures
+
+Task requests can be digitally signed.
+
+The receiving node verifies the signature before deserializing and executing the task.
+
+This helps reject modified or untrusted task requests.
+
+**Important:** Private keys and other sensitive credentials must never be committed to GitHub.
+
+## 7. Task Routing and Fault Tolerance
+
+MeshWeaver uses resource information to select an available peer for task execution.
+
+The task router considers CPU load when selecting a suitable peer.
+
+Heartbeat monitoring helps detect unavailable nodes.
+
+When a task's assigned peer fails, the recovery manager can attempt to reroute the task to another available peer.
+
+## 8. Dashboards
+
+### Rich CLI Dashboard
+
+`live_dashboard.py` provides a terminal-based monitoring interface for node information, network status, and task execution information.
+
+Run:
+
+```powershell
+py live_dashboard.py
+```
+
+### Web Dashboard
+
+`web_dashboard.py` provides a browser-based interface for demonstrating mathematical tasks, including:
+
+- Addition
+- Multiplication
+- Power
+- Factorial
+- Fibonacci
+- Prime number checking
+- GCD and LCM
+- Sorting
+- Matrix multiplication
+
+The web dashboard is a demonstration interface for task execution.
+
+## 9. Installation
+
+### Requirements
+
+- Python 3.10 or newer
+- pip
+
+Clone the repository:
+
+```bash
+git clone https://github.com/shauryashrivastava18/meshweaver.git
+cd meshweaver
+```
+
+Install dependencies:
+
+```bash
+py -m pip install -r requirements.txt
+```
+
+Alternatively, install MeshWeaver as a package:
+
+```bash
+py -m pip install .
+```
+
+## 10. Running Tests
+
+Run the complete test suite:
+
+```bash
+py -m pytest -q
+```
+
+Run tests with detailed output:
+
+```bash
+py -m pytest -v
+```
+
+### Previously Recorded Test Results
+
+The project previously completed a full test run with:
+
+**89 passed in 13.71 seconds.**
+
+Additional tests covered:
+
+- Peer discovery and multi-node networking.
+- Gossip propagation.
+- CPU-based task routing.
+- Automatic task failover.
+- TLS/SSL connections.
+- Digital signature verification.
+- Rejection of invalid or modified task signatures.
+- Signed task execution.
+
+Test results should be rechecked after subsequent code changes.
+
+## 11. Package Building
+
+Build the distribution packages:
+
+```bash
+py -m build
+```
+
+This generates:
+
+- Source distribution (`.tar.gz`)
+- Wheel distribution (`.whl`)
+
+Install the generated wheel:
+
+```bash
+py -m pip install dist/meshweaver-1.0.0-py3-none-any.whl
+```
+
+## 12. Repository Structure
+
+The repository contains the following major components:
 
 ```text
 meshweaver/
 │
-├── tests/
-│   ├── __init__.py
-│   ├── test_protocol.py
-│   ├── test_mesh_node.py
-│   ├── test_peer_registry.py
-│   └── test_message_handler.py
+├── certificates/
+│   ├── ca.crt
+│   └── server.crt
 │
-├── protocol.py
-├── mesh_node.py
-├── integration.py
+├── tests/
+│
 ├── bootstrap.py
+├── digital_signature.py
+├── fault_tolerance.py
+├── gossip.py
+├── heartbeat.py
+├── integration.py
+├── kademlia.py
+├── kademlia_network.py
+├── live_dashboard.py
+├── message.py
+├── peer_network.py
 ├── peer_registry.py
-├── message_handler.py
-├── main.py
+├── peer_validation.py
+├── recovery_manager.py
+├── resource_monitor.py
+├── secure_task.py
+├── serializer.py
+├── task_handler.py
+├── task_router.py
+├── tls_client.py
+├── tls_manager.py
+├── tls_server.py
+├── web_dashboard.py
+├── dashboard.py
+│
+├── pyproject.toml
+├── requirements.txt
 └── README.md
 ```
 
-## 5. Current Implementation
-
-The following modules have been implemented:
-
-- protocol.py: Creates and decodes messages.
-- mesh_node.py: Initializes a mesh node with a unique ID, host and port.
-- peer_registry.py: Manages peer information.
-- bootstrap.py: Provides a basic network joining workflow.
-- message_handler.py: Handles PING, PONG and JOIN messages.
-- integration.py: Integrates the backend modules.
-- main.py: Starts the MeshWeaver application.
-
-## 6. Testing
-
-Unit tests are written using Python's pytest framework.
-
-To run all tests:
-
-```bash
-python -m pytest -v
-```
-
-### Current Test Results
-
-- MeshNode tests: 3 passed.
-- Peer Registry tests: 5 passed.
-- Message Handler tests: 6 passed.
-- Total project tests: 47 passed (previously reported).
-
-## 7. How to Run
-
-Run the application using:
-
-```bash
-python main.py
-```
-
-## 8. Development Status
-
-Week 1 basic modules and initial unit tests have been completed.
-
-Week 2 backend development and basic module integration are in progress.
-
-## 9. Week 2 Backend Progress
-
-### Implemented Modules
-
-- MeshNode lifecycle management.
-- Peer Registry for managing peer information.
-- Bootstrap module for basic network joining.
-- Message Handler for PING, PONG and JOIN messages.
-- Integration of backend modules.
-
-### Testing Results
-
-- MeshNode tests: 3 passed.
-- Peer Registry tests: 5 passed.
-- Message Handler tests: 6 passed.
-- Total project tests: 47 passed (previously reported).
-
-### Pending Integration
-
-- Kademlia DHT.
-- Gossip Protocol.
-- Peer-to-Peer Communication.
-- 10-node network discovery testing.
-
-## 10. Backend Architecture
-
-MeshWeaver follows a modular backend architecture where each component
-has a specific responsibility.
-
-### 10.1 Node Management
-
-The MeshNode module manages the identity and lifecycle of each node.
-
-- Generates a unique node ID.
-- Stores host and port information.
-- Supports node initialization.
-- Tracks node status.
-- Provides node information.
-
-### 10.2 Peer Registry
-
-The PeerRegistry module manages information about known peers.
-
-- Add new peers.
-- Remove existing peers.
-- Retrieve peer information.
-- Update peer details.
-- Maintain a collection of known peers.
-
-### 10.3 Bootstrap Management
-
-The Bootstrap module provides the initial network joining workflow.
-
-- Initializes the bootstrap process.
-- Handles the basic network joining workflow.
-- Registers bootstrap peer information.
-- Connects the joining workflow with the peer registry.
-
-### 10.4 Message Handling
-
-The MessageHandler module processes incoming application messages.
-
-Supported message types include:
-
-- PING
-- PONG
-- JOIN
-- FIND_NODE (pending integration)
-- STORE (pending integration)
-- GOSSIP (pending integration)
-
-### 10.5 Backend Integration
-
-The MeshIntegration module connects the core backend components.
-
-It coordinates node initialization, peer registry,
-bootstrap operations and message handling.
-
-## 11. Testing Strategy
-
-The project uses automated tests to verify individual modules.
-
-Testing includes:
-
-- Node initialization and lifecycle testing.
-- Peer registration and removal testing.
-- Peer information update testing.
-- Message validation testing.
-- PING and PONG message handling.
-- Invalid message handling.
-- Backend integration checks.
-
-Run the complete test suite using:
-
-```bash
-python -m pytest -v
-```
-
-## 12. Future Development
-
-The following features are planned for upcoming development:
-
-1. Kademlia Distributed Hash Table.
-2. Dynamic peer discovery.
-3. Gossip-based resource sharing.
-4. CPU and RAM monitoring.
-5. Asynchronous peer-to-peer communication.
-6. Task routing based on node resources.
-7. Heartbeat monitoring.
-8. Secure communication using TLS/SSL.
-9. Cryptographic message signatures.
-10. Multi-node network testing.
-
-## 13. Backend Module API Reference
-
-### 13.1 MeshNode Class
-
-The MeshNode class represents an individual node in the MeshWeaver network.
-
-Available methods:
-
-- `__init__()` initializes a node.
-- `start()` changes the node status to running.
-- `stop()` changes the node status to stopped.
-- `get_status()` returns the current node status.
-- `get_node_info()` returns node identification details.
-
-Example:
-
-```python
-from mesh_node import MeshNode
-
-node = MeshNode(host="127.0.0.1", port=5000)
-
-node.start()
-print(node.get_node_info())
-print(node.get_status())
-node.stop()
-```
-
-### 13.2 PeerRegistry Class
-
-The PeerRegistry class maintains information about known peers.
-
-Available methods:
-
-- `add_peer()` registers a new peer.
-- `remove_peer()` removes an existing peer.
-- `get_peer()` retrieves a specific peer.
-- `get_all_peers()` returns all registered peers.
-- `update_peer()` updates peer information.
-- `get_peer_count()` returns the number of registered peers.
-
-### 13.3 Bootstrap Class
-
-The Bootstrap class manages the basic network joining workflow.
-
-Responsibilities:
-
-- Initialize the bootstrap component.
-- Identify the local node.
-- Accept optional bootstrap peer information.
-- Register bootstrap peer information.
-- Provide a basic network joining operation.
-
-Available method:
-
-- `join_network()` starts the basic joining workflow.
-
-### 13.4 MessageHandler Class
-
-The MessageHandler class processes application-level messages.
-
-Supported message operations:
-
-- PING: Checks node availability.
-- PONG: Handles ping responses.
-- JOIN: Registers peer information.
-- FIND_NODE: Reserved for Kademlia integration.
-- STORE: Reserved for Kademlia integration.
-- GOSSIP: Reserved for Gossip integration.
-
-The handler also validates incoming message formats
-and reports invalid or unsupported messages.
-
-### 13.5 Integration Workflow
-
-The MeshIntegration class coordinates the core backend modules.
-
-The basic workflow includes:
-
-1. Initialize the MeshNode.
-2. Create the PeerRegistry.
-3. Initialize the Bootstrap component.
-4. Initialize the MessageHandler.
-5. Start the node.
-6. Prepare application messages.
-7. Process messages.
-8. Stop the node.
-
-### 13.6 Error Handling
-
-The current backend includes basic validation for:
-
-- Missing message types.
-- Invalid message formats.
-- Missing peer identifiers.
-- Unknown message types.
-- Invalid peer registration requests.
-
-### 13.7 Future Improvements
-
-Further development will focus on:
-
-- Actual network-based bootstrap operations.
-- Dynamic peer discovery.
-- Distributed routing tables.
-- Resource-aware task scheduling.
-- Improved network failure handling.
-- Secure remote task execution.
-## 14. Peer Information Validation
-
-`peer_validation.py` provides a reusable `validate_peer_info()` helper. It checks that a peer has a non-empty `node_id`, a non-empty `host`, and an integer `port` from 1 through 65535. Invalid peer data raises `ValueError`; valid data returns `True`.
-
-Example:
-
-```python
-from peer_validation import validate_peer_info
-
-peer = {"node_id": "node-001", "host": "127.0.0.1", "port": 5001}
-validate_peer_info(peer)
-### Validation Rules
-
-The helper checks the peer information before it is used by the application:
-
-- `peer_info` must be a dictionary.
-- `node_id` must be a non-empty string that identifies the peer.
-- `host` must be a non-empty string containing the peer's network address or hostname.
-- `port` must be an integer from 1 to 65535. Boolean values such as `True` and `False` are rejected.
-
-The function returns `True` when all fields are valid. It raises `ValueError` with a message describing the invalid field when validation fails.
-
-Example of handling invalid peer information:
-
-```python
-try:
-    validate_peer_info({"node_id": "node-001", "host": "", "port": 5001})
-except ValueError as error:
-    print(f"Invalid peer: {error}")
+## 13. Final Project Objectives
+
+MeshWeaver aims to provide:
+
+1. Decentralized asynchronous task execution.
+2. Peer discovery without a central task broker.
+3. Resource-aware task distribution.
+4. Fault detection and task recovery.
+5. Secure communication between nodes.
+6. Cryptographically verified task requests.
+7. Real-time monitoring interfaces.
+8. A distributable Python package.
+
+## 14. Future Scope
+
+Potential future improvements include:
+
+- More extensive distributed-network testing.
+- Improved security and key management.
+- Enhanced task scheduling strategies.
+- Deployment testing on edge devices.
+- Improved monitoring and operational tooling.
+
+---
+
+**Project:** MeshWeaver
+**Version:** 1.0.0
+**Language:** Python
+**Architecture:** Decentralized Peer-to-Peer
+**License:** MIT

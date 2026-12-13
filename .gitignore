@@ -4,3 +4,19 @@ __pycache__/
 # TLS private keys
 *.key
 
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# Logs and temporary files
+error.txt
+tls_error.txt
+t -q
+
+# Private keys
+*.key
