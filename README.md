@@ -16,7 +16,9 @@ The live dashboard demonstrates:
 - CPU-based worker selection
 - Signed task execution
 - Task execution history
+## Live Dashboard
 
+![MeshWeaver Live Dashboard](screenshots/live-dashboard.png)
 ## Technology Stack
 - Python
 - Asyncio
