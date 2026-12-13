@@ -1,4 +1,4 @@
-
+import os
 import asyncio
 import json
 import math
@@ -15,7 +15,8 @@ from digital_signature import DigitalSignature
 HOST = "127.0.0.1"
 NODE_COUNT = 10
 BASE_PORT = 5000
-WEB_PORT = 8000
+WEB_HOST = "0.0.0.0"
+WEB_PORT = int(os.environ.get("PORT", "8000"))
 
 nodes = []
 signer = None
@@ -766,7 +767,7 @@ async def main():
         await asyncio.sleep(3)
 
         server = ThreadingHTTPServer(
-            (HOST, WEB_PORT),
+            (WEB_HOST, WEB_PORT),
             DashboardHandler
         )
 
