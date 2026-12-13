@@ -1,5 +1,37 @@
 # MeshWeaver – Decentralized P2P Async Task Broker
 
+< PROJECT STATUS: LIVE DEPLOYMENT >
+
+**Live Demo:** https://meshweaver.onrender.com
+
+MeshWeaver is a decentralized Peer-to-Peer asynchronous task broker built using Python. It enables multiple logical nodes to communicate, distribute computational tasks, and execute them across available workers.
+
+## Live Demo
+🌐 https://meshweaver.onrender.com
+
+The live dashboard demonstrates:
+- 10 logical network nodes
+- Peer connectivity
+- CPU and RAM monitoring
+- CPU-based worker selection
+- Signed task execution
+- Task execution history
+
+## Technology Stack
+- Python
+- Asyncio
+- Cloudpickle
+- Kademlia DHT
+- Cryptography
+- Rich
+- PSUtil
+
+## Deployment
+Hosted on Render.
+
+**Note:** The live demo runs 10 logical nodes within a single Render service. It demonstrates multi-node communication and task execution, not deployment across 10 separate physical machines.
+# MeshWeaver – Decentralized P2P Async Task Broker
+
 ## 1. Project Overview
 
 MeshWeaver is a decentralized Peer-to-Peer (P2P) asynchronous task broker built using Python.
